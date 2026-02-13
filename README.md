@@ -52,13 +52,19 @@ Visit [http://localhost:5173](http://localhost:5173) to see your app.
 
 The `@chesscom/design-system` package is hosted on GitHub Packages and requires authentication.
 
+> **🚨 CRITICAL**: Both commands below write to your **global** `~/.npmrc` file. This is required for:
+> - Installing dependencies with `npm install`
+> - Running the MCP server in Cursor (which executes outside your project directory)
+>
+> You need BOTH the registry scope mapping AND the auth token in `~/.npmrc`.
+
 **Option 1: Using GitHub CLI (Recommended)**
 
 ```bash
 # Ensure gh is authenticated
 gh auth refresh -h github.com -s read:packages
 
-# Add GitHub Packages registry
+# Add GitHub Packages registry scope mapping (required!)
 echo "@chesscom:registry=https://npm.pkg.github.com" >> ~/.npmrc
 
 # Add authentication token
@@ -292,8 +298,15 @@ This guide walks through:
 - **Fix**: Check `~/.cursor/mcp.json` and restart Cursor completely
 
 ### npm Install Fails with 404
-- **Cause**: GitHub Packages not authenticated
-- **Fix**: Configure `~/.npmrc` with token (see [Setup Instructions](#configure-npm-for-github-packages))
+- **Cause**: GitHub Packages registry not configured in global `~/.npmrc`
+- **Most common issue**: Auth token is present but registry scope mapping is missing
+- **Fix**:
+  ```bash
+  # Ensure BOTH lines are in ~/.npmrc (not project .npmrc)
+  npm config set @chesscom:registry https://npm.pkg.github.com
+  grep -E "@chesscom:registry|npm.pkg.github.com/:_authToken" ~/.npmrc
+  ```
+- **Full setup**: See [Setup Instructions](#configure-npm-for-github-packages)
 
 ## Documentation
 
