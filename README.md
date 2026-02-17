@@ -11,7 +11,7 @@ A ready-to-use Vue 3 + TypeScript + Vite starter project with the Chess.com Desi
 - ✅ **Dark Mode** configured by default
 - ✅ **Design System CSS** imported in correct order
 - ✅ **Cursor Rules** for Design System MCP integration
-- ✅ **GitHub Pages** deployment workflow ready
+- ✅ **Cloudflare Workers** deployment with `wrangler` configured
 - ✅ **Font-size reset** (1rem = 10px) configured
 - ✅ **Global window objects** (`window.chesscom`, `window.context`) initialized
 
@@ -168,9 +168,11 @@ body {
 ## Available Scripts
 
 ```bash
-npm run dev       # Start dev server
-npm run build     # Build for production
-npm run preview   # Preview production build
+npm run dev              # Start dev server
+npm run build            # Build for production
+npm run preview          # Preview production build locally
+npm run deploy           # Deploy to Cloudflare Workers (production)
+npm run deploy:preview   # Deploy to Cloudflare Workers (preview)
 ```
 
 ## Project Structure
@@ -182,13 +184,14 @@ starter-project/
 │       └── design-system.md    # Cursor rules for MCP
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml          # GitHub Pages deployment
+│       └── deploy.yml          # Cloudflare Workers deployment
 ├── src/
 │   ├── App.vue                 # Main app component
 │   └── main.ts                 # Entry point with DS setup
 ├── index.html                  # HTML with globals
 ├── package.json                # Dependencies
 ├── vite.config.ts              # Vite configuration
+├── wrangler.toml               # Cloudflare Workers config
 ├── tsconfig.json               # TypeScript config
 └── README.md                   # This file
 ```
@@ -236,35 +239,22 @@ Use CSS custom properties for colors, spacing, and other design tokens:
 }
 ```
 
-## Deploying to GitHub Pages
+## Deploying to Cloudflare Workers
 
-### 1. Create GitHub Repository Secret
+Deployment to Cloudflare Workers happens automatically via GitHub Actions:
 
-You need a GitHub token with `read:packages` access for the build workflow:
+- **Production deploys**: When you push to the `main` branch
+- **Preview deploys**: When you push to a pull request branch
 
-1. Go to [GitHub Settings > Tokens](https://github.com/settings/tokens)
-2. Create a new token with `read:packages` scope
-3. Go to your repo **Settings > Secrets and variables > Actions**
-4. Create new secret named `GH_PACKAGES_TOKEN` with your token value
-
-### 2. Enable GitHub Pages
-
-1. Go to your repo **Settings > Pages**
-2. Under **Source**, select **GitHub Actions**
-3. Click **Save**
-
-### 3. Push to Main Branch
+### Deploy
 
 ```bash
 git add .
-git commit -m "Initial commit"
+git commit -m "Your changes"
 git push origin main
 ```
 
-The workflow will automatically build and deploy your site to:
-```
-https://<your-username>.github.io/<repo-name>/
-```
+The GitHub Actions workflow will automatically build and deploy your site to Cloudflare Workers.
 
 ## Advanced Setup (Optional)
 
