@@ -10,7 +10,7 @@ A ready-to-use Vue 3 + TypeScript + Vite starter project with the Chess.com Desi
 - ✅ **Chess.com Design System** (`@chesscom/design-system`) pre-installed
 - ✅ **Dark Mode** configured by default
 - ✅ **Design System CSS** imported in correct order
-- ✅ **Cursor Rules** for Design System MCP integration
+- ✅ **Cursor Rules** for Design System GNS integration
 - ✅ **Cloudflare Workers** deployment with `wrangler` configured
 - ✅ **Font-size reset** (1rem = 10px) configured
 - ✅ **Global window objects** (`window.chesscom`, `window.context`) initialized
@@ -46,7 +46,8 @@ Visit [http://localhost:5173](http://localhost:5173) to see your app.
 
 - **Node.js** 18+ and npm
 - **GitHub account** with access to `@chesscom/design-system` package
-- **Cursor** (optional, for MCP integration)
+- **Cursor** (optional, for GNS integration)
+- **GNS CLI** (optional, for Design System lookups)
 
 ### Configure npm for GitHub Packages
 
@@ -88,31 +89,24 @@ echo "//npm.pkg.github.com/:_authToken=YOUR_TOKEN_HERE" >> ~/.npmrc
 npm view @chesscom/design-system
 ```
 
-### Configure MCP Server (for Cursor)
+### Query Design System via GNS (Optional)
 
-To enable AI assistant to query Design System components, tokens, and icons:
+The Design System knowledge lives in GNS under `teams.design.public.*`. If you have GNS CLI installed, bootstrap your session and query anything:
 
-**1. Add to your `~/.cursor/mcp.json`:**
+```bash
+# Bootstrap
+gns whoami
+gns batch-get gns.server.keyspace gns.server.tagspace gns.server.linkspace teams.design.public.instructions
 
-```json
-{
-  "mcpServers": {
-    "chesscom-design-system": {
-      "command": "npx",
-      "args": ["-y", "-p", "@chesscom/design-system-mcp@latest", "chesscom-ds-mcp"]
-    }
-  }
-}
+# Look things up
+gns get teams.design.public.instructions.quick-reference
+gns get teams.design.public.components.input.button
+gns search "modal"
+gns get teams.design.public.tokens.semantic.layout
+gns get teams.design.public.icons.pieces
 ```
 
-**2. Restart Cursor**
-
-**3. The cursor rules are already included** in `.cursor/rules/design-system.md`
-
-Now you can ask your AI assistant:
-- "What color tokens should I use for a card background?"
-- "Show me the cc-button API"
-- "Find an icon for settings"
+The Cursor rules in `.cursor/rules/design-system.md` are already configured and include all token values and coding guidelines inline.
 
 ## What's Configured
 
@@ -181,7 +175,7 @@ npm run deploy:preview   # Deploy to Cloudflare Workers (preview)
 starter-project/
 ├── .cursor/
 │   └── rules/
-│       └── design-system.md    # Cursor rules for MCP
+│       └── design-system.md    # Cursor rules for GNS
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml          # Cloudflare Workers deployment
@@ -265,7 +259,7 @@ For a complete guided setup including GitHub Pages deployment, see:
 This guide walks through:
 - Installing prerequisites (Node.js, Git, GitHub CLI)
 - Creating and configuring GitHub repository
-- Setting up MCP servers
+- Verifying GNS access
 - Deploying to GitHub Pages
 - Complete verification checklist
 
@@ -283,10 +277,6 @@ This guide walks through:
 - **Cause**: Missing design system context
 - **Fix**: Verify `provideDesignSystem()` is called in main.ts
 
-### MCP Not Working in Cursor
-- **Cause**: MCP server not configured or Cursor not restarted
-- **Fix**: Check `~/.cursor/mcp.json` and restart Cursor completely
-
 ### npm Install Fails with 404
 - **Cause**: GitHub Packages registry not configured in global `~/.npmrc`
 - **Most common issue**: Auth token is present but registry scope mapping is missing
@@ -300,9 +290,8 @@ This guide walks through:
 
 ## Documentation
 
-- **Design System MCP**: Query in Cursor for component/token/icon info
-- **Web DS Package Setup**: See `node_modules/@chesscom/design-system-mcp/WEB-DS-PACKAGE-SETUP.md`
-- **Cursor Setup**: See `node_modules/@chesscom/design-system-mcp/CURSOR-SETUP.md`
+- **Design System (GNS)**: `gns get teams.design.public.instructions.quick-reference`
+- **Cursor Rules**: `.cursor/rules/design-system.md` — token values, coding standards, GNS commands
 - **Vue 3 Docs**: https://vuejs.org/
 - **Vite Docs**: https://vitejs.dev/
 - **TypeScript Docs**: https://www.typescriptlang.org/

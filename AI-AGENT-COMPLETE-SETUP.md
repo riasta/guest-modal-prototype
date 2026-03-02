@@ -308,65 +308,36 @@ fi
 
 ---
 
-## Step 7: Configure MCP Server in Cursor (Optional)
+## Step 7: Verify GNS Access (Optional)
 
-If the user is using Cursor and wants MCP integration:
+The Design System uses GNS (Global Name Space) as its source of truth. If the user has GNS CLI installed, they can look up any Design System information directly.
 
 ```bash
-# Check if Cursor is installed
-if [ -d ~/.cursor ]; then
-  echo "✓ Cursor directory found"
-else
-  echo "✗ Cursor not installed"
-  echo "  Install from: https://cursor.sh/"
-  echo "  Then restart this setup"
-  exit 0
-fi
+# Check if GNS CLI is available
+if command -v gns >/dev/null 2>&1; then
+  echo "✓ GNS CLI found"
 
-# Check if MCP is already configured
-if grep -q "chesscom-design-system" ~/.cursor/mcp.json 2>/dev/null; then
-  echo "✓ Design System MCP already configured in Cursor"
-else
-  echo "Configuring Design System MCP in Cursor..."
-  
-  # Check if mcp.json exists
-  if [ -f ~/.cursor/mcp.json ]; then
-    echo "⚠ MCP configuration file exists"
-    echo ""
-    echo "Please manually add this to your ~/.cursor/mcp.json:"
-    cat << 'JSON'
-{
-  "mcpServers": {
-    "chesscom-design-system": {
-      "command": "npx",
-      "args": ["-y", "-p", "@chesscom/design-system-mcp@latest", "chesscom-ds-mcp"]
-    }
-  }
-}
-JSON
-  else
-    # Create new mcp.json
-    mkdir -p ~/.cursor
-    cat > ~/.cursor/mcp.json << 'JSON'
-{
-  "mcpServers": {
-    "chesscom-design-system": {
-      "command": "npx",
-      "args": ["-y", "-p", "@chesscom/design-system-mcp@latest", "chesscom-ds-mcp"]
-    }
-  }
-}
-JSON
-    echo "✓ MCP configuration created"
-  fi
-fi
+  # Verify authentication
+  gns whoami
 
-echo ""
-echo "IMPORTANT: Restart Cursor for MCP changes to take effect!"
-echo ""
+  # Bootstrap design system context
+  gns batch-get gns.server.keyspace gns.server.tagspace gns.server.linkspace teams.design.public.instructions
+
+  echo "✓ GNS connected — Design System knowledge available"
+else
+  echo "ℹ GNS CLI not installed — Design System info is available in .cursor/rules/design-system.md"
+fi
 ```
 
-**Checkpoint**: MCP configured (requires Cursor restart) ✓
+**If authenticated, the agent can query:**
+```bash
+gns get teams.design.public.instructions.quick-reference    # Quick lookup table
+gns get teams.design.public.components.input.button         # Component APIs
+gns search "modal"                                           # Search anything
+gns get teams.design.public.tokens.semantic.layout          # Spacing tokens
+```
+
+**Checkpoint**: GNS access verified (optional) ✓
 
 ---
 
@@ -402,8 +373,8 @@ echo -n "5. Git repository initialized... "
 echo -n "6. Git remote configured... "
 git remote get-url origin >/dev/null 2>&1 && echo "✓" && CHECKS_PASSED=$((CHECKS_PASSED + 1)) || echo "✗ (optional)"
 
-echo -n "7. MCP configured in Cursor... "
-grep -q "chesscom-design-system" ~/.cursor/mcp.json 2>/dev/null && echo "✓" && CHECKS_PASSED=$((CHECKS_PASSED + 1)) || echo "✗ (optional)"
+echo -n "7. GNS CLI available... "
+command -v gns >/dev/null 2>&1 && echo "✓" && CHECKS_PASSED=$((CHECKS_PASSED + 1)) || echo "✗ (optional)"
 
 echo -n "8. Cursor rules present... "
 [ -f .cursor/rules/design-system.md ] && echo "✓" && CHECKS_PASSED=$((CHECKS_PASSED + 1)) || echo "✗"
@@ -440,14 +411,12 @@ Using the Design System:
 - Use typography classes: cc-heading-large-bold, cc-paragraph-medium, etc.
 - Use design tokens: var(--color-bg-primary), var(--space-16), etc.
 
-MCP Integration (Cursor):
---------------------------
-- Restart Cursor for MCP to activate
-- Ask me questions like:
-  • "What color tokens should I use for a card background?"
-  • "Show me the cc-button API"
-  • "Find an icon for settings"
-  • "What are the do's and don'ts for modals?"
+Design System (via GNS):
+------------------------
+- gns get teams.design.public.instructions.quick-reference
+- gns get teams.design.public.components.input.button
+- gns search "modal"
+- gns get teams.design.public.tokens.semantic.layout
 
 Documentation:
 --------------

@@ -40,25 +40,22 @@ npm run dev
 
 Visit http://localhost:5173 to see your app!
 
-### 3. Configure Cursor MCP (Optional)
+### 3. Look Up Design System Info via GNS (Optional)
 
-Add to `~/.cursor/mcp.json`:
+If you have GNS CLI installed, query the Design System directly:
 
-```json
-{
-  "mcpServers": {
-    "chesscom-design-system": {
-      "command": "npx",
-      "args": ["-y", "-p", "@chesscom/design-system-mcp@latest", "chesscom-ds-mcp"]
-    }
-  }
-}
+```bash
+# Bootstrap your session
+gns whoami
+gns batch-get gns.server.keyspace gns.server.tagspace gns.server.linkspace teams.design.public.instructions
+
+# Look things up
+gns get teams.design.public.instructions.quick-reference
+gns get teams.design.public.components.input.button
+gns search "modal"
 ```
 
-Restart Cursor, then ask it:
-- "What color tokens should I use for a card background?"
-- "Show me the cc-button API"
-- "Find an icon for settings"
+The Cursor rules in `.cursor/rules/design-system.md` also cover all token values and coding guidelines inline.
 
 ## What's Included
 
@@ -66,7 +63,7 @@ Restart Cursor, then ask it:
 - ✅ Chess.com Design System pre-configured
 - ✅ Dark mode enabled by default
 - ✅ All critical setup done (globals, CSS imports, font-size reset)
-- ✅ Cursor rules for MCP integration
+- ✅ Cursor rules with GNS integration
 - ✅ GitHub Pages deployment workflow
 - ✅ Example component with counter
 
@@ -80,7 +77,7 @@ Restart Cursor, then ask it:
 
 - **For setup issues**: See `AI-AGENT-COMPLETE-SETUP.md`
 - **For project documentation**: See `README.md`
-- **For Design System info**: Ask your Cursor AI (with MCP configured)
+- **For Design System info**: See `.cursor/rules/design-system.md` or query GNS (`gns search "…"`)
 - **For deployment**: See the GitHub Pages section in `README.md`
 
 ## Quick Commands
