@@ -54,7 +54,7 @@
           <li class="cc-text-medium">Install dependencies with <code>npm install</code></li>
           <li class="cc-text-medium">Configure MCP server in Cursor (see README)</li>
           <li class="cc-text-medium">Start editing components in <code>src/</code></li>
-          <li class="cc-text-medium">Deploy to GitHub Pages (optional)</li>
+          <li class="cc-text-medium">Push to <code>main</code> to deploy via Cloudflare Workers</li>
         </ol>
       </section>
     </main>

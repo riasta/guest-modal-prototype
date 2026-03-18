@@ -145,6 +145,7 @@ html {
 ```typescript
 provideDesignSystem(app, {
   features: [],
+  currentRoute: () => window.location.pathname,
   routes: { /* ... */ },
   trans: { /* ... */ },
 })
@@ -252,7 +253,7 @@ The GitHub Actions workflow will automatically build and deploy your site to Clo
 
 ## Advanced Setup (Optional)
 
-For a complete guided setup including GitHub Pages deployment, see:
+For a complete guided setup, see:
 
 **[AI-AGENT-COMPLETE-SETUP.md](./AI-AGENT-COMPLETE-SETUP.md)**
 
@@ -260,7 +261,7 @@ This guide walks through:
 - Installing prerequisites (Node.js, Git, GitHub CLI)
 - Creating and configuring GitHub repository
 - Verifying GNS access
-- Deploying to GitHub Pages
+- Deploying to Cloudflare Workers
 - Complete verification checklist
 
 ## Troubleshooting

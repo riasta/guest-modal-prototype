@@ -12,6 +12,7 @@ const app = createApp(App)
 // Provide design system context (required for some components)
 provideDesignSystem(app, {
   features: [], // Feature flags (empty array if not using feature flags)
+  currentRoute: () => `${window.location.pathname}${window.location.search}${window.location.hash}`,
   routes: {
     webMemberView: (username: string | undefined) => `/member/${username}`,
     webAbout: '/about',
