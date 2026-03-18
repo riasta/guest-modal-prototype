@@ -10,7 +10,7 @@ import App from './App.vue'
 const app = createApp(App)
 
 // Provide design system context (required for some components)
-provideDesignSystem(app, {
+const designSystemConfig = {
   features: [], // Feature flags (empty array if not using feature flags)
   currentRoute: () => `${window.location.pathname}${window.location.search}${window.location.hash}`,
   routes: {
@@ -27,6 +27,10 @@ provideDesignSystem(app, {
     'Back to Top': 'Back to Top',
     'Loading...': 'Loading...',
   },
-})
+}
+
+// `@chesscom/design-system` 0.22.0 and 0.22.1 disagree on whether `currentRoute`
+// is required in the public type, but the runtime accepts this config in both.
+provideDesignSystem(app, designSystemConfig as any)
 
 app.mount('#app')
