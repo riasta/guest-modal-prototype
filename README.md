@@ -55,7 +55,6 @@ The `@chesscom/design-system` package is hosted on GitHub Packages and requires 
 
 > **🚨 CRITICAL**: Both commands below write to your **global** `~/.npmrc` file. This is required for:
 > - Installing dependencies with `npm install`
-> - Running the MCP server in Cursor (which executes outside your project directory)
 >
 > You need BOTH the registry scope mapping AND the auth token in `~/.npmrc`.
 

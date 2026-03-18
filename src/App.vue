@@ -33,26 +33,12 @@
         </ul>
       </section>
 
-      <section class="card">
-        <h2 class="cc-heading-small">MCP Server Integration</h2>
-        <p class="cc-paragraph-medium">
-          This project includes Cursor rules for the Design System MCP.
-          Ask your AI assistant about:
-        </p>
-        <ul class="component-list">
-          <li class="cc-text-medium">"What color tokens should I use for a card background?"</li>
-          <li class="cc-text-medium">"Show me the cc-button API"</li>
-          <li class="cc-text-medium">"Find an icon for settings"</li>
-          <li class="cc-text-medium">"What are the do's and don'ts for modals?"</li>
-        </ul>
-      </section>
-
       <section class="card info-card">
         <h2 class="cc-heading-small">Next Steps</h2>
         <ol class="steps-list">
-          <li class="cc-text-medium">Read <code>AI-AGENT-COMPLETE-SETUP.md</code> for setup instructions</li>
+          <li class="cc-text-medium">Read <code>README.md</code> for setup instructions</li>
           <li class="cc-text-medium">Install dependencies with <code>npm install</code></li>
-          <li class="cc-text-medium">Configure MCP server in Cursor (see README)</li>
+          <li class="cc-text-medium">Review the deployment workflow in <code>README.md</code></li>
           <li class="cc-text-medium">Start editing components in <code>src/</code></li>
           <li class="cc-text-medium">Push to <code>main</code> to deploy via Cloudflare Workers</li>
         </ol>

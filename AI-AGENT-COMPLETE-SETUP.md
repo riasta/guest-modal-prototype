@@ -15,8 +15,7 @@ This project is **pre-configured** with:
 1. Install npm dependencies
 2. Configure npm for GitHub Packages (if not already done)
 3. Optionally: Set up git repository and GitHub remote
-4. Optionally: Configure MCP server in Cursor
-5. Optionally: Deploy to GitHub Pages
+4. Optionally: Deploy to GitHub Pages
 
 ---
 
@@ -274,7 +273,7 @@ git commit -m "Initial commit: Vue + Chess.com Design System
 
 - Set up Vue 3 with Vite and TypeScript
 - Install @chesscom/design-system package
-- Configure MCP server and Cursor rules
+- Add Design System guidance and setup documentation
 - Add GitHub Pages deployment workflow
 - Include comprehensive setup documentation"
 
@@ -422,7 +421,6 @@ Documentation:
 --------------
 - README.md - Complete project documentation
 - .cursor/rules/design-system.md - Cursor rules (already configured)
-- node_modules/@chesscom/design-system-mcp/ - MCP documentation
 
 [IF GITHUB WAS SET UP]
 GitHub Repository:
@@ -455,10 +453,6 @@ Happy coding! 🚀
 ### Colors Look Wrong
 - **Cause**: Already configured correctly in this starter
 - **Note**: This starter includes `dark-mode` class in index.html
-
-### MCP Not Working
-- **Cause**: Cursor not restarted or MCP not configured
-- **Fix**: Verify Step 7 and **completely quit and reopen Cursor** (not just reload)
 
 ### GitHub Pages Shows 404
 - **Cause**: Deployment not complete or Pages not enabled
